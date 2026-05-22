@@ -216,3 +216,20 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+
+# SQLite database (don't commit the DB file)
+*.db
+*.sqlite3
+
+# Backend env
+backend/.env
+
+# Frontend env
+frontend/.env
+frontend/.env.local
+
+# Node / Frontend
+node_modules/
+dist/
+.npm

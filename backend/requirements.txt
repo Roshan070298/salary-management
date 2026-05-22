@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+alembic
+pydantic
+python-multipart
+psycopg2-binary
+python-dotenv
+pytest
+pytest-asyncio        # async test support
+httpx  
