@@ -33,6 +33,12 @@ def test_get_nonexistent_department(client):
     assert response.status_code == 404
     assert response.json()["detail"] == "Department not found"
 
+def test_update_department(client):
+    created = client.post("/departments", json={"name": "Engineering"})
+    dept_id = created.json()["id"]
+    response = client.patch(f"/departments/{dept_id}", json={"name": "Tech"})
+    assert response.status_code == 200
+    assert response.json()["name"] == "Tech"
 
 def test_delete_department(client):
     created = client.post("/departments", json={"name": "Engineering"})
