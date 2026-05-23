@@ -37,6 +37,13 @@ def test_get_nonexistent_country(client):
     assert response.status_code == 404
     assert response.json()["detail"] == "Country not found" 
 
+def test_update_country(client):
+    created = client.post("/countries", json={"name": "United States", "code": "US"})
+    country_id = created.json()["id"]
+    response = client.patch(f"/countries/{country_id}", json={"name": "USA"})
+    assert response.status_code == 200
+    assert response.json()["name"] == "USA"
+    assert response.json()["code"] == "US"  # unchanged — testing partial update works
 
 def test_delete_country(client):
     created = client.post("/countries", json={"name": "United States", "code": "US"})
