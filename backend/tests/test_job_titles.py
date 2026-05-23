@@ -33,6 +33,12 @@ def test_get_nonexistent_job_title(client):
     assert response.status_code == 404
     assert response.json()["detail"] == "Job title not found"
 
+def test_update_job_title(client):
+    created = client.post("/job-titles", json={"name": "Software Engineer"})
+    job_title_id = created.json()["id"]
+    response = client.patch(f"/job-titles/{job_title_id}", json={"name": "Senior Software Engineer"})
+    assert response.status_code == 200
+    assert response.json()["name"] == "Senior Software Engineer"
 
 def test_delete_job_title(client):
     created = client.post("/job-titles", json={"name": "Software Engineer"})
