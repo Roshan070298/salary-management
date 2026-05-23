@@ -75,7 +75,7 @@ def test_update_employee(client):
     country_id, department_id, job_title_id = create_dependencies(client)
     created = client.post("/employees", json=employee_payload(country_id, department_id, job_title_id))
     emp_id = created.json()["id"]
-    response = client.put(f"/employees/{emp_id}", json={"salary": 120000.0})
+    response = client.patch(f"/employees/{emp_id}", json={"salary": 120000.0})  # patch not put
     assert response.status_code == 200
     assert response.json()["salary"] == 120000.0
 
