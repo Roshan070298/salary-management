@@ -1,13 +1,16 @@
 import api from './axios'
 
-export const getJobTitles = () =>
-    api.get('/job-titles')
+export const getSalaryStatsByCountry = (countryId) =>
+    api.get(`/insights/country/${countryId}/salary-stats`)
 
-export const createJobTitle = (data) =>
-    api.post('/job-titles', data)
+export const getAvgSalaryByJobTitleAndCountry = (countryId, jobTitleId) =>
+    api.get(`/insights/country/${countryId}/job-title/${jobTitleId}/avg-salary`)
 
-export const updateJobTitle = (id, data) =>
-    api.patch(`/job-titles/${id}`, data)
+export const getHeadcountByCountry = () =>
+    api.get('/insights/headcount-by-country')
 
-export const deleteJobTitle = (id) =>
-    api.delete(`/job-titles/${id}`)
+export const getDepartmentSalaryStats = () =>
+    api.get('/insights/department-salary-stats')
+
+export const getTopEarners = () =>
+    api.get('/insights/top-earners')

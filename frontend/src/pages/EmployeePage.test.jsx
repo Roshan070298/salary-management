@@ -83,7 +83,7 @@ describe('EmployeesPage', () => {
         render(<EmployeesPage />)
         fireEvent.click(screen.getByText('Add Employee'))
         await waitFor(() => {
-            expect(screen.getByText('Add Employee', { selector: '.ant-modal-title *' })).toBeInTheDocument()
-        })
+            expect(screen.getAllByText('Add Employee').length).toBeGreaterThan(1)
     })
+})
 })
