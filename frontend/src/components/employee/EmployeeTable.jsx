@@ -1,6 +1,6 @@
 import { Table, Button, Space, Popconfirm } from 'antd'
 
-const EmployeeTable = ({ employees, total, loading, onEdit, onDelete, onPageChange }) => {
+const EmployeeTable = ({ employees, total, loading, onEdit, onDelete, currentPage,pageSize, onPageChange, onPageSizeChange }) => {
     if (loading) return <div>Loading...</div>
     if (!employees.length) return <div>No employees found</div>
 
@@ -58,11 +58,15 @@ const EmployeeTable = ({ employees, total, loading, onEdit, onDelete, onPageChan
             dataSource={employees}
             rowKey="id"
             pagination={{
-                total,
-                onChange: onPageChange,
-                pageSize: 10,
-                showTotal: (total) => `Total ${total} employees`
-            }}
+            current: currentPage,
+            total,
+            pageSize: pageSize,
+            showSizeChanger: true,
+            pageSizeOptions: ['10', '20', '50', '100'],
+            onChange: onPageChange,
+            onShowSizeChange: (current, size) => onPageSizeChange(size),
+            showTotal: (total) => `Total ${total} employees`
+        }}
         />
     )
 }

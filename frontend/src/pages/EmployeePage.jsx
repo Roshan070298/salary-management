@@ -18,12 +18,11 @@ import { getJobTitles } from '../api/jobTitle'
 const { Title } = Typography
 const { Search } = Input
 
-const PAGE_SIZE = 10
-
 const EmployeesPage = () => {
     const [employees, setEmployees] = useState([])
     const [total, setTotal] = useState(0)
     const [page, setPage] = useState(1)
+    const [pageSize, setPageSize] = useState(10)
     const [search, setSearch] = useState('')
     const [loading, setLoading] = useState(false)
 
@@ -42,7 +41,7 @@ const EmployeesPage = () => {
             setLoading(true)
 
             try {
-                const res = await getEmployees(page, PAGE_SIZE, search)
+                const res = await getEmployees(page, pageSize, search)
 
                 if (!ignore) {
                     setEmployees(res.data.items)
@@ -64,7 +63,7 @@ const EmployeesPage = () => {
         return () => {
             ignore = true
         }
-    }, [page, search])
+    }, [page, search, pageSize])
 
     // Fetch dropdown data
     useEffect(() => {
@@ -101,7 +100,7 @@ const EmployeesPage = () => {
         try {
             setLoading(true)
 
-            const res = await getEmployees(page, PAGE_SIZE, search)
+            const res = await getEmployees(page, pageSize, search)
 
             setEmployees(res.data.items)
             setTotal(res.data.total)
@@ -195,7 +194,13 @@ const EmployeesPage = () => {
                 loading={loading}
                 onEdit={handleEdit}
                 onDelete={handleDelete}
+                currentPage={page}
                 onPageChange={setPage}
+                pageSize={pageSize}
+                onPageSizeChange={(size) => {
+                setPageSize(size)
+                setPage(1)
+    }}
             />
 
             <EmployeeModal

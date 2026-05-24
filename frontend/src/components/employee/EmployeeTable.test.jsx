@@ -33,13 +33,16 @@ describe('EmployeeTable', () => {
     it('renders employee table with correct columns', () => {
         render(
             <EmployeeTable
-                employees={mockEmployees}
-                total={2}
-                loading={false}
-                onEdit={vi.fn()}
-                onDelete={vi.fn()}
-                onPageChange={vi.fn()}
-            />
+            employees={mockEmployees}
+            total={2}
+            loading={false}
+            onEdit={vi.fn()}
+            onDelete={vi.fn()}
+            onPageChange={vi.fn()}
+            currentPage={1}
+            pageSize={10}
+            onPageSizeChange={vi.fn()}
+/>
         )
         expect(screen.getByText('Full Name')).toBeInTheDocument()
         expect(screen.getByText('Email')).toBeInTheDocument()
@@ -56,6 +59,9 @@ describe('EmployeeTable', () => {
                 onEdit={vi.fn()}
                 onDelete={vi.fn()}
                 onPageChange={vi.fn()}
+                currentPage={1}
+                pageSize={10}
+                onPageSizeChange={vi.fn()}
             />
         )
         expect(screen.getByText('John Doe')).toBeInTheDocument()
